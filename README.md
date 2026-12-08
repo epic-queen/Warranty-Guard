@@ -35,5 +35,5 @@ http://localhost:5173
 
 
 Step 6: Log in
-Your project includes demo accounts.
+ project includes demo accounts.
 
