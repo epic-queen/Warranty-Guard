@@ -37,13 +37,3 @@ http://localhost:5173
 Step 6: Log in
 Your project includes demo accounts.
 
-Role	Email
-Admin	admin@warrantyguard.local
-Claims Officer	officer@warrantyguard.local
-Investigator	investigator@warrantyguard.local
-Manager	manager@warrantyguard.local
-Customer	customer@warrantyguard.local
-
-Default demo password:
-ChangeMe@123
-
