@@ -1,0 +1,74 @@
+# Main configuration. Every secret/environment-specific value is read from an environment variable.
+server:
+  port: 8080
+
+spring:
+  application:
+    name: warrantyguard-ai
+  datasource:
+    url: ${DB_URL:jdbc:mysql://localhost:3306/warrantyguard?createDatabaseIfNotExist=true&useSSL=false&allowPublicKeyRetrieval=true&serverTimezone=UTC}
+    username: ${DB_USER:root}
+    password: ${DB_PASSWORD:root}
+  jpa:
+    open-in-view: false          # no lazy loading in controllers: all service calls return fully loaded data
+    hibernate:
+      ddl-auto: none             # schema is owned by Flyway migrations, never auto-generated
+    properties:
+      hibernate.jdbc.time_zone: UTC
+  flyway:
+    enabled: true
+    locations: classpath:db/migration
+  servlet:
+    multipart:
+      max-file-size: 10MB
+      max-request-size: 12MB
+  ai:
+    openai:
+      # Placeholder keeps Spring AI auto-configuration happy when AI is disabled. Real key comes from env.
+      api-key: ${OPENAI_API_KEY:not-configured}
+      base-url: ${OPENAI_BASE_URL:https://api.openai.com}
+      chat:
+        options:
+          model: ${OPENAI_MODEL:gpt-4o-mini}
+          temperature: 0.1
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info,metrics
+
+app:
+  jwt:
+    secret: ${JWT_SECRET:dev-only-secret-change-me-dev-only-secret-change-me-0123456789}
+    expiration-minutes: ${JWT_EXPIRATION_MINUTES:60}
+  cors:
+    allowed-origins: ${CORS_ORIGINS:http://localhost:5173,http://localhost:3000}
+  storage:
+    dir: ${STORAGE_DIR:./uploads}
+  ocr:
+    enabled: ${OCR_ENABLED:true}
+    tessdata-path: ${TESSDATA_PREFIX:}
+    language: eng
+  ai:
+    enabled: ${AI_ENABLED:false}   # false = agent answers from database evidence only (no external LLM call)
+  mail:
+    enabled: ${MAIL_ENABLED:false}
+    from: ${MAIL_FROM:no-reply@warrantyguard.local}
+  dev:
+    return-reset-token: ${DEV_RETURN_RESET_TOKEN:true}   # set false in production: otherwise reset token is returned in API response
+  seed:
+    enabled: ${SEED_ENABLED:true}
+    demo-data: ${SEED_DEMO_DATA:true}
+    password: ${SEED_PASSWORD:ChangeMe@123}
+  fraud:
+    frequency-threshold: 3
+    frequency-window-days: 365
+    amount-std-dev-factor: 2.0
+    photo-hash-distance: 5
+    service-center-threshold: 5
+    coordinated-window-days: 30
+    coordinated-min-claims: 3
+    high-risk-threshold: 50
+    # Override any rule weight here, e.g. WARRANTY_EXPIRED: 40
+    weights: {}

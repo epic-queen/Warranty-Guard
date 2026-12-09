@@ -2,6 +2,7 @@
 
 Java 21 · Spring Boot 3.4 · Spring Security (JWT) · Spring Data JPA · MySQL 8 + Flyway · Spring AI · PDFBox · Tesseract OCR · React 18 · Vite · Bootstrap · Recharts · Formik/Yup
 
+<<<<<<< HEAD
 The AI **assists** investigators. It scores claims, explains every red flag with evidence and suggests next steps.
 It never approves/rejects a claim and never labels a customer a fraudster – only a human Manager can do that.
 
@@ -55,6 +56,8 @@ docker compose up --build   # open http://localhost:8081
 | Claims Officer | officer@warrantyguard.local |
 | Manager | manager@warrantyguard.local |
 | Customer | customer@warrantyguard.local |
+=======
+>>>>>>> 0446e37228e44bb30cb24692a2f097ed08c93dc1
 
 Demo customers, products, warranties and 7 claims are seeded so every screen has data. They deliberately trigger rules
 (expired warranty, repeated serial, frequent claimant, shared address, damage-before-purchase).
