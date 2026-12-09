@@ -1,0 +1,11 @@
+# Quick-start profile: in-memory H2 database, no MySQL needed. Run with: -Dspring-boot.run.profiles=h2
+spring:
+  datasource:
+    url: jdbc:h2:mem:warrantyguard;MODE=MySQL;DB_CLOSE_DELAY=-1
+    username: sa
+    password:
+  jpa:
+    hibernate:
+      ddl-auto: update
+  flyway:
+    enabled: false
