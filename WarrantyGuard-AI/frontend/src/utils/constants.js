@@ -1,0 +1,10 @@
+export const STAFF_ROLES = ['ADMIN', 'INVESTIGATOR', 'CLAIMS_OFFICER', 'MANAGER'];
+export const CLAIM_STATUSES = ['SUBMITTED', 'UNDER_REVIEW', 'INVESTIGATION_REQUIRED', 'DOCUMENTS_PENDING', 'APPROVED', 'REJECTED', 'ESCALATED', 'CLOSED'];
+export const RISK_CATEGORIES = ['LOW', 'MEDIUM', 'HIGH', 'CRITICAL'];
+export const DOC_TYPES = ['INVOICE', 'RECEIPT', 'WARRANTY_CERTIFICATE', 'PRODUCT_PHOTO', 'REPAIR_BILL', 'SERVICE_REPORT', 'OTHER'];
+export const CASE_STATUSES = ['OPEN', 'IN_PROGRESS', 'ESCALATED', 'PENDING_APPROVAL', 'CLOSED'];
+export const ROLES = ['ADMIN', 'INVESTIGATOR', 'CLAIMS_OFFICER', 'MANAGER', 'CUSTOMER'];
+export const RISK_COLORS = { LOW: '#12b76a', MEDIUM: '#f79009', HIGH: '#f04438', CRITICAL: '#912018' };
+export const label = (s) => (s ? s.replace(/_/g, ' ').toLowerCase().replace(/\b\w/g, (c) => c.toUpperCase()) : '');
+export const money = (n) => (n == null ? '-' : Number(n).toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 }));
+export const dt = (s) => (s ? new Date(s).toLocaleString() : '-');
